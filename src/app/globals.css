@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #0f172a;
+  --color-foreground: #f8fafc;
+  --color-card: #1e293b;
+  --color-card-hover: #334155;
+  --color-accent: #60a5fa;
+  --color-accent-light: #93c5fd;
+  --color-accent-green: #2dd4bf;
+  --color-muted: #94a3b8;
+  --color-border: rgba(51, 65, 85, 0.5);
+  --color-border-glow: rgba(96, 165, 250, 0.2);
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* ===== BASE STYLES ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== CUSTOM SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* ===== SELECTION ===== */
+::selection {
+  background: rgba(96, 165, 250, 0.25);
+  color: #fff;
+}
+
+/* ===== GLOWING CARD EFFECT ===== */
+.card-glow {
+  position: relative;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-glow:hover {
+  border-color: rgba(96, 165, 250, 0.35);
+  box-shadow:
+    0 0 20px rgba(96, 165, 250, 0.05),
+    0 0 40px rgba(96, 165, 250, 0.02),
+    0 8px 32px rgba(15, 23, 42, 0.5);
+  transform: translateY(-4px);
+}
+
+/* ===== GRID BACKGROUND ===== */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(96, 165, 250, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96, 165, 250, 0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ===== GRADIENT TEXT ===== */
+.gradient-text {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 40%, #93c5fd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== TIMELINE LINE ===== */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--color-accent),
+    var(--color-accent-green),
+    transparent
+  );
+}
+
+@media (max-width: 768px) {
+  .timeline-line {
+    left: 1.25rem;
+    transform: translateX(0);
+  }
+}
+
+/* ===== TYPING CURSOR ===== */
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.2em;
+  background: var(--color-accent);
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* ===== GLOW BADGE ===== */
+.badge-glow:hover {
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.2);
+  border-color: rgba(96, 165, 250, 0.4);
+}
+
+/* ===== RADIAL GRADIENT OVERLAY ===== */
+.radial-overlay {
+  background: radial-gradient(
+    ellipse 80% 50% at 50% -20%,
+    rgba(96, 165, 250, 0.08),
+    transparent
+  );
+}
+
+/* ===== SHIMMER EFFECT ===== */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(96, 165, 250, 0.03),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
